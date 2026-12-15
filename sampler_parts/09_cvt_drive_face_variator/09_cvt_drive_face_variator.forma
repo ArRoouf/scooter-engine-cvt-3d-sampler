@@ -1,0 +1,13 @@
+_sheave = revolve([(0.010,0),(0.052,0),(0.052,0.006),(0.016,0.018),(0.010,0.018)], segs=36) | cut(cyl(0.010, 0.024, segs=24)) | mat("anodized_silver", color=(0.76,0.79,0.83), metallic=0.90, roughness=0.22)
+_fin = box(0.003, 0.030, 0.008) | bevel("all", 0.0006) | rot(0,0,18) | radial(14, r=0.032) | mat("anodized_silver", color=(0.76,0.79,0.83), metallic=0.90, roughness=0.22)
+_variator = revolve([(0.010,0),(0.052,0),(0.052,0.022),(0.046,0.022),(0.046,0.008),(0.016,0.016),(0.010,0.016)], segs=36) | cut(cyl(0.010, 0.028, segs=24)) | mat("gunmetal", color=(0.40,0.43,0.47), metallic=0.86, roughness=0.28)
+_boss = pipe(0.011, 0.0075, 0.038, segs=24) | mat("chrome", color=(0.88,0.90,0.93), metallic=0.96, roughness=0.10)
+_roller = pipe(0.008, 0.0045, 0.012, segs=20) | rot(90,0,0) | radial(6, r=0.030) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+_ramp = cyl(0.038, 0.004, segs=24) | cut(cyl(0.010, 0.008, segs=20)) | mat("brushed_steel", color=(0.68,0.71,0.75), metallic=0.90, roughness=0.24)
+
+drive_face = _sheave | move(-0.048,0,0)
+cooling_fins = _fin | move(-0.048,0,0.010)
+variator = _variator | move(0.056,0,0)
+boss_sleeve = _boss | move(0.056,0,0.005)
+rollers = _roller | move(0.056,0,0.012)
+ramp_plate = _ramp | move(0.056,0,0.024)

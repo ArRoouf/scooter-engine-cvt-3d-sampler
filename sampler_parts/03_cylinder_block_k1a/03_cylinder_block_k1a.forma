@@ -1,0 +1,12 @@
+_fin = box(0.086, 0.072, 0.0035) | bevel("vertical", 0.016, segs=2) | bevel("top_rim", 0.0006)
+_barrel = cyl(0.031, 0.068, segs=36) | add(_fin | array(7, (0,0,0.0085)), at=(0,0,-0.026)) | cut(cyl(0.024, 0.074, segs=32)) | mat("cast_alum", color=(0.74,0.77,0.81), metallic=0.84, roughness=0.34)
+_liner = pipe(0.0255, 0.0235, 0.082, segs=32) | mat("gunmetal", color=(0.34,0.37,0.41), metallic=0.90, roughness=0.22)
+_tunnel = box(0.030, 0.042, 0.068) | bevel("vertical", 0.008, segs=2) | bevel("top_rim", 0.002) | cut(box(0.018, 0.028, 0.074)) | mat("cast_alum", color=(0.74,0.77,0.81), metallic=0.84, roughness=0.34)
+_boss = pipe(0.0065, 0.0038, 0.068, segs=16) | mat("cast_alum", color=(0.74,0.77,0.81), metallic=0.84, roughness=0.34)
+_dowel = pipe(0.0045, 0.0032, 0.014, segs=16) | mat("brass", color=(0.82,0.62,0.24), metallic=0.90, roughness=0.24)
+
+block = _barrel
+liner = _liner
+cam_tunnel = _tunnel | move(0.048,0,0)
+stud_bosses = _boss | move(-0.028,0.024,0) | add(_boss, at=(0.028,0.024,0)) | add(_boss, at=(-0.028,-0.024,0)) | add(_boss, at=(0.028,-0.024,0))
+dowels = _dowel | move(-0.028,0.024,0.038) | add(_dowel, at=(0.028,-0.024,0.038))
